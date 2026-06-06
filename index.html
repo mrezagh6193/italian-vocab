@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italian Vocabulary</title>
+  <meta name="theme-color" content="#111827">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Italian Vocabulary</h1>
+      <p id="statusText">Paste your Google Sheet CSV URL in <code>app.js</code>.</p>
+    </div>
+    <button id="installBtn" class="secondary hidden">Install</button>
+  </header>
+
+  <main>
+    <section class="card metrics">
+      <div><span>Words</span><strong id="wordCount">—</strong></div>
+      <div><span>Examples</span><strong id="exampleCount">—</strong></div>
+      <div><span>Source</span><strong id="sourceStatus">—</strong></div>
+    </section>
+
+    <section class="card controls">
+      <label>Search
+        <input id="searchInput" type="search" placeholder="Italian or English">
+      </label>
+
+      <label>CEFR
+        <select id="cefrSelect">
+          <option value="">All</option>
+          <option>A1</option>
+          <option>A2</option>
+          <option>B1</option>
+          <option>B2</option>
+          <option>C1</option>
+          <option>C2</option>
+        </select>
+      </label>
+
+      <label>Part of speech
+        <select id="posSelect">
+          <option value="">All</option>
+        </select>
+      </label>
+
+      <button id="reloadBtn">Reload sheet</button>
+    </section>
+
+    <section id="messageArea"></section>
+    <section id="wordList" class="list"></section>
+  </main>
+
+  <dialog id="wordDialog">
+    <article class="dialog-card">
+      <button id="closeDialogBtn" class="close">×</button>
+      <div id="wordDetail"></div>
+    </article>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
